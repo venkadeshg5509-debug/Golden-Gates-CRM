@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover premium homes and properties with Golden Gates Real Estate.">
+  <title>Golden Gates | Find Your Place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">G</span><span>GOLDEN GATES<small>REAL ESTATE</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#properties">Properties</a><a href="#about">About</a><a class="nav-cta" href="#enquiry">Contact us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">A BETTER WAY TO FIND HOME</p>
+        <h1>Find a place<br>you’ll <em>love</em> to live.</h1>
+        <p class="hero-copy">Thoughtfully selected homes, trusted guidance, and a smoother journey to your next address.</p>
+        <a class="button button-gold" href="#properties">Explore properties <span>→</span></a>
+      </div>
+      <div class="hero-note"><strong>01</strong><span>Spaces made for living</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="about">
+      <div><p class="eyebrow dark">WELCOME TO GOLDEN GATES</p><h2>More than a property.<br><em>A place to belong.</em></h2></div>
+      <p class="intro-copy">Whether you are buying your first home or finding your next investment, our team helps you make confident property decisions with clarity and care.</p>
+    </section>
+
+    <section class="properties section-wrap" id="properties">
+      <div class="section-heading"><div><p class="eyebrow dark">FIND YOUR NEXT HOME</p><h2>Featured properties</h2></div><span class="muted">A selection of our featured spaces</span></div>
+      <div class="property-grid" id="propertyGrid"></div>
+    </section>
+
+    <section class="cta-band">
+      <div><p class="eyebrow">LET’S FIND YOUR PLACE</p><h2>Your next chapter<br>starts with a conversation.</h2></div>
+      <a class="button button-light" href="#enquiry">Talk to our team <span>→</span></a>
+    </section>
+
+    <section class="enquiry-section section-wrap" id="enquiry">
+      <div class="enquiry-info"><p class="eyebrow dark">GET IN TOUCH</p><h2>Tell us what<br>you’re looking for.</h2><p>Interested in a property? Share your details and our team will get in touch with you.</p><div class="contact-detail"><span>✉</span> hello@goldengates.example</div><div class="contact-detail"><span>⌖</span> Coimbatore, Tamil Nadu</div></div>
+      <form class="enquiry-form" id="enquiryForm">
+        <div class="form-row"><label for="customerName">Full name</label><input id="customerName" name="customerName" type="text" placeholder="Your name" required></div>
+        <div class="form-row"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+        <div class="form-row"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Your phone number" required></div>
+        <div class="form-row"><label for="property">Property of interest</label><select id="property" name="property" required><option value="">Select a property</option></select></div>
+        <div class="form-row"><label for="description">Your requirements</label><textarea id="description" name="description" rows="4" placeholder="Tell us a little about what you need"></textarea></div>
+        <button class="button button-dark" type="submit">Submit enquiry <span>→</span></button>
+        <p class="form-message" id="formMessage" role="status"></p>
+        <p class="form-disclaimer">Demo form: submissions are currently shown in this browser only. Salesforce integration will be added next.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">G</span><span>GOLDEN GATES<small>REAL ESTATE</small></span></a><p>Find your place. Build your future.</p><span>© <span id="year"></span> Golden Gates Real Estate</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
