@@ -1,5 +1,6 @@
 
 export default async function handler(req, res) {
+
     if (req.method !== "POST") {
         return res.status(405).json({
             message: "Method not allowed"
@@ -7,7 +8,10 @@ export default async function handler(req, res) {
     }
 
     try {
-        const response = await fetch(
+        const { name, email, phone, propertyId } = req.body;
+
+        // 1. Salesforce authentication
+        const authResponse = await fetch(
             `${process.env.SF_LOGIN_URL}/services/oauth2/token`,
             {
                 method: "POST",
@@ -22,24 +26,42 @@ export default async function handler(req, res) {
             }
         );
 
-        const data = await response.json();
+        const auth = await authResponse.json();
 
-        if (!response.ok) {
-            return res.status(401).json({
-                success: false,
-                error: data.error_description || data.error
-            });
+        if (!authResponse.ok) {
+            throw new Error(auth.error_description || "Authentication failed");
         }
 
-        return res.status(200).json({
-            success: true,
-            message: "Salesforce authentication successful"
-        });
+        // 2. Call Apex REST API
+        const apexResponse = await fetch(
+            `${auth.instance_url}/services/apexrest/goldengates/enquiry/`,
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${auth.access_token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    phone,
+                    propertyId
+                })
+            }
+        );
+
+        const result = await apexResponse.json();
+
+        if (!apexResponse.ok) {
+            return res.status(apexResponse.status).json(result);
+        }
+
+        return res.status(200).json(result);
 
     } catch (error) {
         return res.status(500).json({
             success: false,
-            error: "Authentication failed"
+            error: error.message
         });
     }
 }
